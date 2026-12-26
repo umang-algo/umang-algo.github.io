@@ -4,151 +4,185 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Umang Yadav — I Build AI Agents That Do Real Work</title>
-<meta name="description" content="Umang Yadav, Senior Data Scientist at HRS Group. Built the first Travel AI Copilot and 20+ AI agents. This portfolio is itself an agent — give it a task.">
+<meta name="description" content="Umang Yadav, Senior Data Scientist at HRS Group. Built the first Travel AI Copilot and 20+ AI agents. Explore his live GitHub, build an agent architecture, or use the terminal.">
 <style>
-:root{--bg:#05070d;--panel:#0b101d;--panel2:#0e1626;--line:#1c2942;--text:#e8eefc;--muted:#8fa3c4;--cyan:#22d3ee;--violet:#a78bfa;--green:#34d399;--amber:#fbbf24;--pink:#f472b6}
+:root{--bg:#05070d;--panel:rgba(11,16,29,.88);--panel2:#0e1626;--line:#1c2942;--text:#e8eefc;--muted:#8fa3c4;--cyan:#22d3ee;--violet:#a78bfa;--green:#34d399;--amber:#fbbf24;--pink:#f472b6;--hue:190}
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
-#net{position:fixed;inset:0;z-index:0;opacity:.55}
-.glow{position:fixed;width:640px;height:640px;border-radius:50%;filter:blur(140px);z-index:0;pointer-events:none;opacity:.35}
-.glow.a{background:#0e7490;top:-220px;left:-160px}.glow.b{background:#5b21b6;bottom:-260px;right:-160px}
+#net{position:fixed;inset:0;z-index:0;opacity:.5}
+.glow{position:fixed;width:640px;height:640px;border-radius:50%;filter:blur(140px);z-index:0;pointer-events:none;opacity:.32}
+.glow.a{background:hsl(var(--hue) 90% 40%);top:-220px;left:-160px;transition:background .4s}
+.glow.b{background:hsl(calc(var(--hue) + 70) 80% 38%);bottom:-260px;right:-160px;transition:background .4s}
+#progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--cyan),var(--violet),var(--pink));z-index:50;width:0}
 .wrap{max-width:1040px;margin:0 auto;padding:0 24px;position:relative;z-index:1}
 a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}
-nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0;gap:14px;flex-wrap:wrap}
 .logo{font-weight:800;font-size:20px}.logo span{color:var(--cyan)}
-nav .links a{margin-left:20px;color:var(--muted);font-size:15px}
+nav .links a{margin-left:18px;color:var(--muted);font-size:15px}
 nav .links a:hover{color:var(--text);text-decoration:none}
-.status{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:rgba(11,16,29,.8);padding:6px 14px;border-radius:999px;font-size:13px;color:var(--muted)}
+.huebox{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12.5px}
+input[type=range]{accent-color:var(--cyan);width:110px;cursor:pointer}
+.status{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--panel);padding:6px 14px;border-radius:999px;font-size:13px;color:var(--muted)}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green);animation:pulse 1.8s infinite}
 @keyframes pulse{50%{opacity:.35}}
-.hero{padding:56px 0 30px;text-align:left}
+.hero{padding:52px 0 26px}
 .eyebrow{color:var(--cyan);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:12.5px;margin:18px 0 14px}
 h1{font-size:clamp(40px,7.5vw,72px);line-height:1.04;font-weight:800;letter-spacing:-.02em}
-.grad{background:linear-gradient(90deg,var(--cyan),var(--violet),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p.lead{color:var(--muted);font-size:19px;max-width:680px;margin-top:20px}
-.cta{margin-top:28px;display:flex;gap:12px;flex-wrap:wrap}
-.btn{display:inline-block;padding:12px 24px;border-radius:12px;font-weight:700;font-size:15px;border:1px solid var(--line);color:var(--text);background:rgba(11,16,29,.8);cursor:pointer}
+.grad{background:linear-gradient(90deg,hsl(var(--hue) 95% 65%),hsl(calc(var(--hue) + 70) 90% 75%),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.rotator{color:var(--muted);font-size:clamp(18px,3vw,24px);margin-top:16px;min-height:36px}
+.rotator b{color:var(--text)}
+.caret{display:inline-block;width:3px;height:1em;background:var(--cyan);vertical-align:-2px;animation:pulse 1s infinite}
+.hero p.lead{color:var(--muted);font-size:18px;max-width:680px;margin-top:14px}
+.cta{margin-top:26px;display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:12px 24px;border-radius:12px;font-weight:700;font-size:15px;border:1px solid var(--line);color:var(--text);background:var(--panel);cursor:pointer;transition:.15s}
 .btn.primary{background:linear-gradient(90deg,var(--cyan),var(--violet));color:#05070d;border:none}
-.btn:hover{text-decoration:none;transform:translateY(-1px)}
-.console{background:rgba(8,12,22,.92);border:1px solid var(--line);border-radius:16px;margin:40px 0 8px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5)}
-.console-head{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);color:var(--muted);font-size:13px}
-.cdot{width:11px;height:11px;border-radius:50%}
-.console-body{padding:18px 20px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;min-height:230px}
-.line{margin:5px 0;white-space:pre-wrap;word-break:break-word}
-.t-user{color:var(--text)}.t-plan{color:var(--violet)}.t-tool{color:var(--amber)}.t-ok{color:var(--green)}.t-dim{color:var(--muted)}.t-agent{color:var(--cyan)}
-.cursor{display:inline-block;width:8px;height:16px;background:var(--cyan);vertical-align:-3px;animation:pulse 1s infinite}
-.taskbar{display:flex;gap:10px;padding:14px;border-top:1px solid var(--line);flex-wrap:wrap}
-.taskbar input{flex:1;min-width:220px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;color:var(--text);padding:12px 14px;font-size:15px;outline:none}
-.taskbar input:focus{border-color:var(--cyan)}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.chip{border:1px solid var(--line);background:rgba(11,16,29,.8);color:var(--muted);padding:7px 14px;border-radius:999px;font-size:13.5px;cursor:pointer}
-.chip:hover{color:var(--text);border-color:var(--cyan)}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:34px 0 6px}
-.stat{background:rgba(11,16,29,.85);border:1px solid var(--line);border-radius:16px;padding:22px}
+.btn:hover{text-decoration:none;transform:translateY(-2px)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:36px 0 6px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}
 .stat b{font-size:32px;display:block;background:linear-gradient(90deg,var(--cyan),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
 .stat span{color:var(--muted);font-size:14px}
 section{padding:52px 0 8px}
 h2{font-size:30px;letter-spacing:-.01em}
-.sub{color:var(--muted);margin:6px 0 26px}
+.sub{color:var(--muted);margin:6px 0 24px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.controls input[type=search]{flex:1;min-width:200px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;color:var(--text);padding:11px 14px;font-size:15px;outline:none}
+.controls input[type=search]:focus{border-color:var(--cyan)}
+.controls select{background:var(--panel2);border:1px solid var(--line);border-radius:10px;color:var(--text);padding:11px 12px;font-size:14.5px;outline:none;cursor:pointer}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.chip{border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:6px 14px;border-radius:999px;font-size:13.5px;cursor:pointer}
+.chip:hover{color:var(--text);border-color:var(--cyan)}
+.chip.on{background:linear-gradient(90deg,var(--cyan),var(--violet));color:#05070d;border:none;font-weight:700}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px}
-.card{background:rgba(11,16,29,.88);border:1px solid var(--line);border-radius:16px;padding:24px;transition:.2s;position:relative}
-.card:hover{border-color:var(--cyan);transform:translateY(-3px)}
-.card h3{font-size:18px;margin-bottom:8px}
-.card p{color:var(--muted);font-size:15px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px;transition:border-color .2s;position:relative;transform-style:preserve-3d;will-change:transform}
+.card:hover{border-color:var(--cyan)}
+.card h3{font-size:17.5px;margin-bottom:8px;word-break:break-word;padding-right:52px}
+.card p{color:var(--muted);font-size:14.5px}
 .stars{position:absolute;top:20px;right:22px;color:var(--amber);font-size:13.5px;font-weight:700}
-.tags{margin-top:14px;display:flex;gap:8px;flex-wrap:wrap}
+.meta{margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .tag{font-size:12px;padding:3px 10px;border:1px solid var(--line);border-radius:999px;color:var(--muted)}
-.swarm{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
-.agent-card{text-align:left}
-.agent-card .ava{font-size:30px}
-.agent-card.active{border-color:var(--green);box-shadow:0 0 0 1px var(--green),0 0 34px rgba(52,211,153,.18)}
+.langdot{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:5px}
+.count{color:var(--muted);font-size:14px;margin-bottom:14px}
+.builder{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px}
+.parts{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.part{border:1px solid var(--line);background:var(--panel2);color:var(--muted);padding:10px 16px;border-radius:12px;cursor:pointer;font-size:14.5px;font-weight:600;transition:.15s}
+.part:hover{color:var(--text);border-color:var(--cyan)}
+.part.on{background:linear-gradient(90deg,var(--cyan),var(--violet));color:#05070d;border:none}
+.flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-height:58px;padding:16px;border:1px dashed var(--line);border-radius:14px}
+.node{background:var(--panel2);border:1px solid var(--cyan);border-radius:12px;padding:10px 16px;font-weight:700;font-size:14.5px;animation:pop .35s ease}
+.arrow{color:var(--cyan);font-weight:800}
+@keyframes pop{from{transform:scale(.7);opacity:0}}
+.verdict{margin-top:18px;color:var(--muted);font-size:15.5px}
+.verdict b{color:var(--text)}
+.meter{height:10px;background:var(--panel2);border-radius:999px;overflow:hidden;margin-top:10px}
+.meter div{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--violet),var(--pink));border-radius:999px;transition:width .5s ease}
+.term{background:rgba(6,9,16,.95);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.term-head{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);color:var(--muted);font-size:13px}
+.cdot{width:11px;height:11px;border-radius:50%}
+.term-body{padding:16px 18px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13.5px;height:300px;overflow-y:auto}
+.tline{margin:4px 0;white-space:pre-wrap;word-break:break-word}
+.t-cmd{color:var(--text)}.t-out{color:var(--muted)}.t-ok{color:var(--green)}.t-acc{color:var(--cyan)}
+.term-input{display:flex;align-items:center;gap:8px;padding:12px 16px;border-top:1px solid var(--line);font-family:ui-monospace,Menlo,Consolas,monospace}
+.term-input span{color:var(--green);font-weight:700}
+.term-input input{flex:1;background:none;border:none;outline:none;color:var(--text);font:inherit;font-size:14px}
+.feed{display:flex;flex-direction:column;gap:10px}
+.event{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 18px;display:flex;gap:14px;align-items:center;font-size:14.5px}
+.event .ico{font-size:20px}
+.event small{color:var(--muted);display:block}
 .skills{display:flex;gap:10px;flex-wrap:wrap}
-.skill{background:rgba(11,16,29,.88);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:14px}
+.skill{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:14px;cursor:pointer;transition:.15s}
+.skill:hover{border-color:var(--cyan);color:var(--cyan);transform:translateY(-2px)}
 footer{border-top:1px solid var(--line);margin-top:64px;padding:34px 0 46px;color:var(--muted);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 footer a{margin-right:18px}
 .reveal{opacity:0;transform:translateY(22px);transition:.7s ease}
 .reveal.in{opacity:1;transform:none}
-@media(max-width:640px){nav .links{display:none}.console-body{font-size:12.5px;min-height:200px}}
+@media(max-width:700px){nav .links{display:none}.term-body{height:260px}}
 </style>
 </head>
 <body>
+<div id="progress"></div>
 <canvas id="net"></canvas><div class="glow a"></div><div class="glow b"></div>
 <div class="wrap">
 <nav>
   <div class="logo">umang<span>.algo</span></div>
-  <div class="links"><a href="#agent">Live Agent</a><a href="#projects">Projects</a><a href="#swarm">The Swarm</a><a href="#skills">Toolbox</a><a href="#contact">Contact</a></div>
+  <div class="links"><a href="#explorer">GitHub Explorer</a><a href="#builder">Agent Builder</a><a href="#terminal">Terminal</a><a href="#activity">Live Activity</a><a href="#contact">Contact</a></div>
+  <label class="huebox">🎨 theme <input type="range" id="hue" min="0" max="360" value="190"></label>
 </nav>
 
 <header class="hero">
-  <span class="status"><span class="dot"></span> agent online · Chandigarh, India · open to interesting problems</span>
-  <div class="eyebrow">Senior Data Scientist · HRS Group · Plaksha TLF '21</div>
+  <span class="status"><span class="dot"></span> Chandigarh, India · Senior Data Scientist @ HRS Group</span>
+  <div class="eyebrow">Plaksha TLF '21 · Travel Tech · Agentic AI</div>
   <h1>I build AI agents<br>that <span class="grad">do real work.</span></h1>
-  <p class="lead">I'm Umang Yadav. I built the first Travel AI Copilot at HRS Group and have shipped 20+ AI agents. Most portfolios tell you that. This one <b style="color:var(--text)">shows</b> you — give the agent below a task and watch it think.</p>
+  <div class="rotator">I ship <b id="rot"></b><span class="caret"></span></div>
+  <p class="lead">I'm Umang Yadav — I built the first Travel AI Copilot at HRS Group and 20+ AI agents since. Everything on this page is real and interactive: search my actual GitHub, design an agent architecture, or drive the terminal. No dummy demos.</p>
   <div class="cta">
-    <a class="btn primary" href="#agent">▶ Give my agent a task</a>
+    <a class="btn primary" href="#explorer">Explore my GitHub ↓</a>
     <a class="btn" href="https://www.linkedin.com/in/umang-yadav/">LinkedIn</a>
     <a class="btn" href="https://github.com/umang-algo">GitHub</a>
   </div>
-
-  <div class="console" id="agent">
-    <div class="console-head">
-      <span class="cdot" style="background:#f87171"></span><span class="cdot" style="background:#fbbf24"></span><span class="cdot" style="background:#34d399"></span>
-      <span style="margin-left:8px">umang-agent — live session · planner → tools → reviewer</span>
-    </div>
-    <div class="console-body" id="console"></div>
-    <div class="taskbar">
-      <input id="task" type="text" placeholder="Give my agent a task… e.g. Plan a 3-day trip to Udaipur" maxlength="140">
-      <button class="btn primary" id="run">Run agent ↵</button>
-    </div>
-  </div>
-  <div class="chips">
-    <button class="chip" data-task="Plan a 3-day trip to Udaipur">✈️ Plan a trip to Udaipur</button>
-    <button class="chip" data-task="Explain what Umang built at HRS Group">💼 What did Umang build at HRS?</button>
-    <button class="chip" data-task="How do I learn AI agents fast?">🎓 Teach me AI agents</button>
-    <button class="chip" data-task="Why should we hire Umang?">🚀 Why hire Umang?</button>
-  </div>
-
   <div class="stats">
     <div class="stat"><b data-count="20">0</b><span>+ AI agents built &amp; shipped</span></div>
     <div class="stat"><b>1st</b><span>Travel AI Copilot at HRS Group</span></div>
-    <div class="stat"><b data-count="35">0</b><span>public GitHub repositories</span></div>
-    <div class="stat"><b id="gh-stars">★</b><span>stars across my open source (live)</span></div>
+    <div class="stat"><b id="stat-repos">…</b><span>public repositories (live)</span></div>
+    <div class="stat"><b id="stat-stars">…</b><span>GitHub stars (live)</span></div>
   </div>
 </header>
 
-<section id="projects" class="reveal">
-  <h2>Featured projects</h2>
-  <p class="sub">Real repos, live star counts from the GitHub API. Click through — the code is the résumé.</p>
-  <div class="grid" id="project-grid"></div>
+<section id="explorer" class="reveal">
+  <h2>🔭 GitHub Explorer</h2>
+  <p class="sub">Every public repository, fetched live from the GitHub API. Search it, filter it, sort it — hover a card, it tilts.</p>
+  <div class="controls">
+    <input type="search" id="q" placeholder="Search repositories… try “agent”">
+    <select id="sort">
+      <option value="stars">Sort: most stars</option>
+      <option value="recent">Sort: recently updated</option>
+      <option value="name">Sort: name A–Z</option>
+    </select>
+  </div>
+  <div class="chips" id="lang-chips"></div>
+  <div class="count" id="repo-count">Loading repositories…</div>
+  <div class="grid" id="repo-grid"></div>
 </section>
 
-<section id="swarm" class="reveal">
-  <h2>Meet the swarm</h2>
-  <p class="sub">The four agents running the console above. Run a task and watch them light up in sequence.</p>
-  <div class="swarm">
-    <div class="card agent-card" id="ag-planner"><div class="ava">🧭</div><h3>Planner</h3><p>Breaks your task into steps and decides which tools to call.</p></div>
-    <div class="card agent-card" id="ag-researcher"><div class="ava">🔎</div><h3>Researcher</h3><p>Gathers facts — places, prices, docs — before anyone writes a word.</p></div>
-    <div class="card agent-card" id="ag-builder"><div class="ava">🛠️</div><h3>Builder</h3><p>Produces the answer, itinerary, code or draft.</p></div>
-    <div class="card agent-card" id="ag-reviewer"><div class="ava">✅</div><h3>Reviewer</h3><p>Checks the output, catches mistakes, signs off.</p></div>
+<section id="builder" class="reveal">
+  <h2>🧩 Design an agent architecture</h2>
+  <p class="sub">This is how I think about building agents. Toggle the components and watch the architecture — and its production-readiness — change.</p>
+  <div class="builder">
+    <div class="parts" id="parts"></div>
+    <div class="flow" id="flow"></div>
+    <div class="verdict" id="verdict"></div>
+    <div class="meter"><div id="meter-fill"></div></div>
   </div>
+</section>
+
+<section id="terminal" class="reveal">
+  <h2>⌨️ Terminal</h2>
+  <p class="sub">A real command line for this portfolio. Type <b style="color:var(--text)">help</b> and press Enter. ↑ / ↓ for history.</p>
+  <div class="term">
+    <div class="term-head">
+      <span class="cdot" style="background:#f87171"></span><span class="cdot" style="background:#fbbf24"></span><span class="cdot" style="background:#34d399"></span>
+      <span style="margin-left:8px">umang@portfolio: ~</span>
+    </div>
+    <div class="term-body" id="term-body"></div>
+    <div class="term-input"><span>➜ ~</span><input id="term-in" type="text" placeholder="help" autocomplete="off" spellcheck="false"></div>
+  </div>
+</section>
+
+<section id="activity" class="reveal">
+  <h2>📡 Live GitHub activity</h2>
+  <p class="sub">My most recent public activity, straight from the GitHub API.</p>
+  <div class="feed" id="feed"><div class="event">Loading activity…</div></div>
 </section>
 
 <section id="skills" class="reveal">
   <h2>Toolbox</h2>
-  <p class="sub">What I build with, day to day.</p>
-  <div class="skills">
-    <span class="skill">Python</span><span class="skill">AI Agents</span><span class="skill">Multi-Agent Systems</span>
-    <span class="skill">LangChain</span><span class="skill">AutoGen</span><span class="skill">CrewAI</span>
-    <span class="skill">LLMs</span><span class="skill">AWS Bedrock</span><span class="skill">MCP</span>
-    <span class="skill">Machine Learning</span><span class="skill">Deep Learning</span><span class="skill">Streamlit</span>
-    <span class="skill">React</span><span class="skill">Travel Tech</span>
-  </div>
+  <p class="sub">Click a skill to instantly filter my repositories by it.</p>
+  <div class="skills" id="skill-cloud"></div>
 </section>
 
 <section id="contact" class="reveal">
   <h2>Let's build something agentic</h2>
-  <p class="sub">AI agents, travel tech, or open-source collaboration — my inbox is open. Or just run one more task above.</p>
+  <p class="sub">AI agents, travel tech, or open-source collaboration — my inbox is open.</p>
   <div class="cta">
     <a class="btn primary" href="https://www.linkedin.com/in/umang-yadav/">Connect on LinkedIn</a>
     <a class="btn" href="https://github.com/umang-algo">GitHub</a>
@@ -157,14 +191,14 @@ footer a{margin-right:18px}
 </section>
 
 <footer>
-  <div>© 2026 Umang Yadav · Chandigarh, India · This page runs an agent. So does my day job.</div>
+  <div>© 2026 Umang Yadav · Chandigarh, India · Built as one interactive HTML file, hosted on GitHub Pages.</div>
   <div><a href="https://github.com/umang-algo">GitHub</a><a href="https://www.linkedin.com/in/umang-yadav/">LinkedIn</a><a href="https://www.instagram.com/cool_ai_agents">Instagram</a></div>
 </footer>
 </div>
 
 <script>
-/* ---------- neural network background ---------- */
-const cv=document.getElementById('net'),ctx=cv.getContext('2d');let W,H,nodes=[];
+/* ---------- background network + scroll progress + theme ---------- */
+const cv=document.getElementById('net'),ctx=cv.getContext('2d');let W,H,nodes=[],hue=190;
 function resize(){W=cv.width=innerWidth;H=cv.height=innerHeight;
   const n=Math.min(90,Math.floor(W*H/16000));nodes=[];
   for(let i=0;i<n;i++)nodes.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,r:Math.random()*1.8+.6});}
@@ -173,96 +207,184 @@ let mouse={x:-999,y:-999};addEventListener('mousemove',e=>{mouse.x=e.clientX;mou
 (function draw(){ctx.clearRect(0,0,W,H);
   for(const p of nodes){p.x+=p.vx;p.y+=p.vy;
     if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
-    ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fillStyle='rgba(56,189,248,.8)';ctx.fill();}
+    ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fillStyle=`hsla(${hue},95%,65%,.85)`;ctx.fill();}
   for(let i=0;i<nodes.length;i++)for(let j=i+1;j<nodes.length;j++){
     const a=nodes[i],b=nodes[j],d=Math.hypot(a.x-b.x,a.y-b.y);
     if(d<130){ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);
-      ctx.strokeStyle=`rgba(124,93,250,${(1-d/130)*.28})`;ctx.stroke();}}
+      ctx.strokeStyle=`hsla(${hue+60},85%,72%,${(1-d/130)*.28})`;ctx.stroke();}}
   for(const p of nodes){const d=Math.hypot(p.x-mouse.x,p.y-mouse.y);
     if(d<170){ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(mouse.x,mouse.y);
-      ctx.strokeStyle=`rgba(34,211,238,${(1-d/170)*.5})`;ctx.stroke();}}
+      ctx.strokeStyle=`hsla(${hue},95%,65%,${(1-d/170)*.55})`;ctx.stroke();}}
   requestAnimationFrame(draw);})();
+addEventListener('scroll',()=>{const h=document.documentElement;
+  document.getElementById('progress').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';});
+document.getElementById('hue').addEventListener('input',e=>{hue=+e.target.value;
+  document.documentElement.style.setProperty('--hue',hue);});
 
-/* ---------- the agent ---------- */
-const box=document.getElementById('console'),input=document.getElementById('task');
-const wait=ms=>new Promise(r=>setTimeout(r,ms));
-let busy=false;
-function line(cls,text){const d=document.createElement('div');d.className='line '+cls;d.textContent=text;box.appendChild(d);box.scrollTop=box.scrollHeight;return d;}
-async function type(cls,text,speed=11){const d=line(cls,'');const cur=document.createElement('span');cur.className='cursor';
-  for(let i=0;i<=text.length;i++){d.textContent=text.slice(0,i);d.appendChild(cur);box.scrollTop=box.scrollHeight;await wait(speed);}
-  cur.remove();d.textContent=text;}
-function light(id,on){document.getElementById(id).classList.toggle('active',on);}
-function planFor(task){
-  const t=task.toLowerCase();
-  if(/trip|travel|udaipur|goa|japan|flight|hotel|itinerary|vacation|holiday/.test(t))
-    return {tools:['search_flights()','search_hotels()','check_weather()','build_itinerary()'],
-      answer:"Here's a plan I'd ship: Day 1 — arrive, sunset at Pichola Lake, dinner with a lake view. Day 2 — City Palace in the morning, Monsoon Palace for golden hour. Day 3 — slow breakfast, old-city lanes, fly out. This is literally what my Travel AI Copilot does at HRS — except with live inventory and booking."};
-  if(/hrs|work|job|built|copilot|company|experience/.test(t))
-    return {tools:['recall_career()','list_shipped_agents()'],
-      answer:"At HRS Group, Umang is a Senior Data Scientist who built the company's first Travel AI Copilot and has shipped 20+ AI agents. Travel + agents is his home turf — production systems, not demos."};
-  if(/learn|teach|study|agent|langchain|crewai|autogen|course|start/.test(t))
-    return {tools:['fetch_handbook()','fetch_masterclass()'],
-      answer:"Fastest path: start with Umang's agentic-ai-handbook on GitHub, then his AI-Agent-Masterclass — hands-on notebooks for LangChain, AutoGen and CrewAI with real enterprise architectures. Build one small agent this week; theory follows practice."};
-  if(/hire|why|recruit|resume|cv|interview/.test(t))
-    return {tools:['summarise_track_record()','verify_open_source()'],
-      answer:"Because he ships. First Travel AI Copilot at HRS Group, 20+ production agents, 35 public repos, and a handbook other engineers learn from. Plaksha TLF '21. The LinkedIn button below is the fastest next step."};
-  if(/hello|hi|hey|namaste/.test(t))
-    return {tools:['greet()'],
-      answer:"Namaste! I'm Umang's portfolio agent. Ask me about his work at HRS, his projects, or give me a trip to plan."};
-  return {tools:['understand_task()','search_knowledge()','draft_response()'],
-    answer:`On it — "${task}" is exactly the kind of multi-step task Umang's agents handle in production: plan, call tools, verify, deliver. For the full version with live data, that's his day job at HRS Group. Try asking about his work, his projects, or a trip to plan.`};
-}
-async function runAgent(task){
-  if(busy||!task.trim())return;busy=true;
-  box.innerHTML='';
-  const p=planFor(task);
-  line('t-user','› '+task);await wait(420);
-  light('ag-planner',true);
-  await type('t-plan','🧭 planner: breaking task into steps…');await wait(300);
-  await type('t-dim','   plan: understand → gather facts → build → verify');await wait(260);
-  light('ag-planner',false);light('ag-researcher',true);
-  for(const tool of p.tools){await type('t-tool','🔎 tool call: '+tool,9);await wait(240);
-    line('t-ok','   ✓ done');await wait(160);}
-  light('ag-researcher',false);light('ag-builder',true);
-  await type('t-agent','🛠️ builder: composing answer…');await wait(380);
-  light('ag-builder',false);light('ag-reviewer',true);
-  await type('t-dim','✅ reviewer: fact-check passed');await wait(300);
-  light('ag-reviewer',false);
-  line('t-dim','─'.repeat(46));
-  await type('t-user',p.answer,7);
-  busy=false;
-}
-document.getElementById('run').onclick=()=>{runAgent(input.value);input.value='';};
-input.addEventListener('keydown',e=>{if(e.key==='Enter'){runAgent(input.value);input.value='';}});
-document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>runAgent(c.dataset.task));
-setTimeout(()=>runAgent('Plan a 3-day trip to Udaipur'),700);
+/* ---------- rotating headline ---------- */
+const roles=['production AI agents.','a Travel AI Copilot.','multi-agent swarms.','agent handbooks & masterclasses.','LLM apps people actually use.'];
+const rot=document.getElementById('rot');let ri=0;
+async function rotate(){while(true){const word=roles[ri%roles.length];ri++;
+  for(let i=0;i<=word.length;i++){rot.textContent=word.slice(0,i);await new Promise(r=>setTimeout(r,45));}
+  await new Promise(r=>setTimeout(r,1600));
+  for(let i=word.length;i>=0;i--){rot.textContent=word.slice(0,i);await new Promise(r=>setTimeout(r,22));}
+  await new Promise(r=>setTimeout(r,250));}}
+rotate();
 
-/* ---------- projects (live GitHub stars) ---------- */
-const projects=[
- {name:'agentic-ai-handbook',desc:'A practical handbook for building agentic AI systems — my most-starred and most-forked repository.',tags:['Python','AI Agents']},
- {name:'AI-Agent-Masterclass',desc:'The ultimate crash course in AI Agent SDKs — LangChain, AutoGen and CrewAI through interactive notebooks and enterprise architectures.',tags:['LangChain','AutoGen','CrewAI']},
- {name:'ketan-os',desc:'Transactional intelligence substrate for AI agents — atomic rollback, pre-flight guards, causal tracing, Claude Code MCP integration.',tags:['Python','MCP','Agent Safety']},
- {name:'agentic-ai-production-system',desc:'Reference architecture for running agentic AI in production.',tags:['Python','Production AI']},
- {name:'hivemind-ai',desc:'A multi-agent AI swarm that autonomously operates a Kanban board like a living corporate team.',tags:['Multi-Agent','Swarm']},
- {name:'the-neural-alchemist',desc:'A journey through the architecture of intelligence — from RNNs to autonomous agents.',tags:['Deep Learning','Agents']}];
-const grid=document.getElementById('project-grid');
-grid.innerHTML=projects.map(p=>`<div class="card"><span class="stars" id="stars-${p.name}"></span>
- <h3><a href="https://github.com/umang-algo/${p.name}">${p.name}</a></h3><p>${p.desc}</p>
- <div class="tags">${p.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div></div>`).join('');
-fetch('https://api.github.com/users/umang-algo/repos?per_page=100').then(r=>r.json()).then(repos=>{
-  if(!Array.isArray(repos))return;
-  let total=0;const byName={};
-  repos.forEach(r=>{byName[r.name]=r.stargazers_count;total+=r.stargazers_count;});
-  projects.forEach(p=>{const el=document.getElementById('stars-'+p.name);
-    if(el&&byName[p.name]!==undefined)el.textContent='★ '+byName[p.name];});
-  document.getElementById('gh-stars').textContent='★ '+total;
-}).catch(()=>{});
-
-/* ---------- counters + reveal ---------- */
+/* ---------- counters ---------- */
 document.querySelectorAll('[data-count]').forEach(el=>{
   const target=+el.dataset.count;let n=0;
   const iv=setInterval(()=>{n++;el.textContent=n;if(n>=target)clearInterval(iv);},45);});
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.12});
+
+/* ---------- GitHub explorer (live API) ---------- */
+const langColors={Python:'#3572A5','Jupyter Notebook':'#DA5B0B',JavaScript:'#f1e05a',HTML:'#e34c26',CSS:'#563d7c',TypeScript:'#3178c6'};
+let repos=[],activeLang='All';
+const grid=document.getElementById('repo-grid'),countEl=document.getElementById('repo-count');
+function renderRepos(){
+  const q=document.getElementById('q').value.toLowerCase(),sort=document.getElementById('sort').value;
+  let list=repos.filter(r=>(activeLang==='All'||r.language===activeLang)&&
+    (r.name+' '+(r.description||'')).toLowerCase().includes(q));
+  if(sort==='stars')list.sort((a,b)=>b.stargazers_count-a.stargazers_count);
+  if(sort==='recent')list.sort((a,b)=>new Date(b.updated_at)-new Date(a.updated_at));
+  if(sort==='name')list.sort((a,b)=>a.name.localeCompare(b.name));
+  countEl.textContent=list.length+' of '+repos.length+' repositories'+(activeLang!=='All'?' · '+activeLang:'')+(q?' · matching “'+q+'”':'');
+  grid.innerHTML=list.length?list.map(r=>`<div class="card tilt">
+    <span class="stars">★ ${r.stargazers_count}</span>
+    <h3><a href="${r.html_url}" target="_blank" rel="noopener">${r.name}</a></h3>
+    <p>${r.description?r.description.replace(/</g,'&lt;'):'<i>No description yet — the code speaks.</i>'}</p>
+    <div class="meta">
+      ${r.language?`<span class="tag"><span class="langdot" style="background:${langColors[r.language]||'#8fa3c4'}"></span>${r.language}</span>`:''}
+      <span class="tag">⑂ ${r.forks_count} forks</span>
+      <span class="tag">updated ${new Date(r.updated_at).toLocaleDateString('en-IN',{month:'short',year:'numeric'})}</span>
+    </div></div>`).join('')
+    :'<div class="card"><h3>Nothing matches</h3><p>Try a different search or language.</p></div>';
+  attachTilt();
+}
+function attachTilt(){document.querySelectorAll('.tilt').forEach(card=>{
+  card.onmousemove=e=>{const r=card.getBoundingClientRect();
+    const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    card.style.transform=`perspective(700px) rotateY(${x*7}deg) rotateX(${-y*7}deg) translateY(-3px)`;};
+  card.onmouseleave=()=>card.style.transform='';});}
+fetch('https://api.github.com/users/umang-algo/repos?per_page=100').then(r=>r.json()).then(data=>{
+  if(!Array.isArray(data))throw new Error('api');
+  repos=data.filter(r=>!r.fork);
+  document.getElementById('stat-repos').textContent=repos.length;
+  document.getElementById('stat-stars').textContent='★ '+repos.reduce((s,r)=>s+r.stargazers_count,0);
+  const langs=['All',...new Set(repos.map(r=>r.language).filter(Boolean))];
+  document.getElementById('lang-chips').innerHTML=langs.map(l=>
+    `<button class="chip${l==='All'?' on':''}" data-lang="${l}">${l}</button>`).join('');
+  document.querySelectorAll('#lang-chips .chip').forEach(c=>c.onclick=()=>{
+    activeLang=c.dataset.lang;
+    document.querySelectorAll('#lang-chips .chip').forEach(x=>x.classList.toggle('on',x===c));
+    renderRepos();});
+  renderRepos();
+}).catch(()=>{countEl.textContent='GitHub API is rate-limiting right now — refresh in a minute.';});
+document.getElementById('q').addEventListener('input',renderRepos);
+document.getElementById('sort').addEventListener('change',renderRepos);
+
+/* ---------- skills cloud -> filters explorer ---------- */
+const skills=['Python','AI Agents','Multi-Agent Systems','LangChain','AutoGen','CrewAI','LLMs','AWS Bedrock','MCP','Machine Learning','Deep Learning','Streamlit','React','Travel Tech'];
+document.getElementById('skill-cloud').innerHTML=skills.map(s=>`<span class="skill" data-s="${s}">${s}</span>`).join('');
+document.querySelectorAll('.skill').forEach(el=>el.onclick=()=>{
+  const s=el.dataset.s;
+  const langMap={Python:'Python',React:'JavaScript'};
+  if(langMap[s]){activeLang=langMap[s];document.getElementById('q').value='';}
+  else{activeLang='All';document.getElementById('q').value=s.replace('AI Agents','agent').replace('Multi-Agent Systems','agent').replace('LLMs','llm').replace('Machine Learning','').replace('Deep Learning','neural').replace('Travel Tech','travel');}
+  document.querySelectorAll('#lang-chips .chip').forEach(x=>x.classList.toggle('on',x.dataset.lang===activeLang));
+  renderRepos();
+  document.getElementById('explorer').scrollIntoView({behavior:'smooth'});
+});
+
+/* ---------- agent architecture builder ---------- */
+const parts=[
+ {id:'planner',label:'🧭 Planner',score:15,note:'breaks goals into steps'},
+ {id:'tools',label:'🔧 Tool Use',score:20,note:'APIs, search, code execution'},
+ {id:'memory',label:'🧠 Memory',score:15,note:'context across sessions'},
+ {id:'rag',label:'📚 RAG / Knowledge',score:15,note:'grounded in real documents'},
+ {id:'multi',label:'🐝 Multi-Agent',score:10,note:'specialists that collaborate'},
+ {id:'guard',label:'🛡️ Guardrails',score:15,note:'policies, approvals, safety'},
+ {id:'eval',label:'📏 Evals & Tracing',score:10,note:'measure quality, debug failures'}];
+const chosen=new Set(['planner','tools']);
+const partsEl=document.getElementById('parts'),flowEl=document.getElementById('flow'),
+      verdictEl=document.getElementById('verdict'),meterEl=document.getElementById('meter-fill');
+function renderBuilder(){
+  partsEl.innerHTML=parts.map(p=>`<button class="part${chosen.has(p.id)?' on':''}" data-id="${p.id}">${p.label}</button>`).join('');
+  partsEl.querySelectorAll('.part').forEach(b=>b.onclick=()=>{
+    chosen.has(b.dataset.id)?chosen.delete(b.dataset.id):chosen.add(b.dataset.id);renderBuilder();});
+  const sel=parts.filter(p=>chosen.has(p.id));
+  flowEl.innerHTML=sel.length
+    ? '<span class="node">👤 User</span>'+sel.map(p=>`<span class="arrow">→</span><span class="node">${p.label}</span>`).join('')+'<span class="arrow">→</span><span class="node">✅ Result</span>'
+    : '<span style="color:var(--muted)">Toggle components above to design your agent…</span>';
+  const score=sel.reduce((s,p)=>s+p.score,0);
+  meterEl.style.width=score+'%';
+  let v;
+  if(score===0)v='No components yet — that\'s just a chatbot with dreams.';
+  else if(score<40)v=`<b>${score}/100 — a promising prototype.</b> It can act, but production will hurt: add guardrails and evals before real users arrive.`;
+  else if(score<75)v=`<b>${score}/100 — a serious agent.</b> ${sel.map(p=>p.note).join(', ')}. This is roughly where most teams stop — and where incidents begin.`;
+  else if(score<100)v=`<b>${score}/100 — nearly production-grade.</b> One or two pieces missing. Umang\'s shipped agents live up here.`;
+  else v=`<b>100/100 — production-grade architecture.</b> Planner, tools, memory, knowledge, collaboration, guardrails and evals. This is the blueprint behind the 20+ agents Umang has shipped.`;
+  verdictEl.innerHTML=v;
+}
+renderBuilder();
+
+/* ---------- terminal (real commands) ---------- */
+const tbody=document.getElementById('term-body'),tin=document.getElementById('term-in');
+const history=[];let hIdx=-1;
+function tprint(cls,text){const d=document.createElement('div');d.className='tline '+cls;d.textContent=text;tbody.appendChild(d);tbody.scrollTop=tbody.scrollHeight;}
+const commands={
+  help:()=>['Available commands:',
+    '  whoami      who is Umang','  work        what he built at HRS Group',
+    '  projects    top repositories (live)','  skills      the toolbox',
+    '  contact     how to reach him','  socials     LinkedIn / GitHub / Instagram',
+    '  theme       randomise the site colours','  clear       clear the terminal'],
+  whoami:()=>['Umang Yadav — Senior Data Scientist @ HRS Group, Chandigarh.',
+    'Plaksha TLF \'21. Builds AI agents that do real work.'],
+  work:()=>['Built the first Travel AI Copilot at HRS Group.',
+    'Shipped 20+ AI agents into production. Travel tech is home turf.'],
+  projects:()=>repos.length?[...repos].sort((a,b)=>b.stargazers_count-a.stargazers_count).slice(0,6)
+      .map(r=>`  ★ ${r.stargazers_count}  ${r.name}  —  github.com/umang-algo/${r.name}`)
+    :['Still loading repositories… try again in a second.'],
+  skills:()=>[skills.join(' · ')],
+  contact:()=>['Fastest: linkedin.com/in/umang-yadav','Also: github.com/umang-algo'],
+  socials:()=>['LinkedIn   linkedin.com/in/umang-yadav','GitHub     github.com/umang-algo',
+    'Instagram  instagram.com/cool_ai_agents'],
+  theme:()=>{hue=Math.floor(Math.random()*360);
+    document.documentElement.style.setProperty('--hue',hue);
+    document.getElementById('hue').value=hue;return ['Theme hue set to '+hue+'°. Nice choice.'];},
+  clear:()=>{tbody.innerHTML='';return[];}
+};
+tprint('t-acc','umang-portfolio terminal — type "help" to begin.');
+tin.addEventListener('keydown',e=>{
+  if(e.key==='ArrowUp'){e.preventDefault();if(hIdx<history.length-1){hIdx++;tin.value=history[history.length-1-hIdx]||'';}return;}
+  if(e.key==='ArrowDown'){e.preventDefault();if(hIdx>0){hIdx--;tin.value=history[history.length-1-hIdx]||'';}else{hIdx=-1;tin.value='';}return;}
+  if(e.key!=='Enter')return;
+  const raw=tin.value.trim();tin.value='';if(!raw)return;
+  history.push(raw);hIdx=-1;
+  tprint('t-cmd','➜ ~ '+raw);
+  const cmd=raw.toLowerCase().split(/\s+/)[0];
+  if(commands[cmd])commands[cmd]().forEach(l=>tprint('t-out',l));
+  else tprint('t-out','command not found: '+cmd+' — try "help"');
+});
+
+/* ---------- live activity feed ---------- */
+const icons={PushEvent:'⬆️',CreateEvent:'🌱',WatchEvent:'⭐',ForkEvent:'⑂',IssuesEvent:'🐛',PullRequestEvent:'🔀',PublicEvent:'🌍',ReleaseEvent:'🚀'};
+fetch('https://api.github.com/users/umang-algo/events/public?per_page=8').then(r=>r.json()).then(events=>{
+  const feed=document.getElementById('feed');
+  if(!Array.isArray(events)||!events.length){feed.innerHTML='<div class="event">No recent public activity.</div>';return;}
+  feed.innerHTML=events.map(ev=>{
+    const repo=ev.repo?ev.repo.name:'';
+    let what=ev.type.replace('Event','');
+    if(ev.type==='PushEvent'&&ev.payload&&ev.payload.commits)what='Pushed '+ev.payload.commits.length+' commit(s)';
+    if(ev.type==='CreateEvent'&&ev.payload)what='Created '+(ev.payload.ref_type||'repository');
+    if(ev.type==='WatchEvent')what='Starred a repository';
+    const when=new Date(ev.created_at).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+    return `<div class="event"><span class="ico">${icons[ev.type]||'•'}</span><div>
+      <a href="https://github.com/${repo}" target="_blank" rel="noopener">${repo}</a> — ${what}
+      <small>${when}</small></div></div>`;}).join('');
+}).catch(()=>{document.getElementById('feed').innerHTML='<div class="event">GitHub API is rate-limiting right now — refresh in a minute.</div>';});
+
+/* ---------- reveal on scroll ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.1});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 </script>
 </body>
